@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1d33">
 <meta name="robots" content="noindex">
-<title>Merry Xmas!</title>
+<title>You caught a virus!</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 <style>
   * { box-sizing: border-box; margin: 0; }
@@ -34,6 +34,50 @@
   .light:nth-child(3n) { animation-delay: -1.2s; }
   @keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .light { animation: none; } }
+
+  /* Gift box and what is inside */
+  #gift { position: fixed; z-index: 2; bottom: 4vh; left: 50%; margin-left: 24px; width: 132px;
+    background: none; border: 0; padding: 0; cursor: pointer; }
+  #gift svg { display: block; width: 100%; height: auto; max-width: none; overflow: visible; }
+  #gift .box { transform-origin: 50% 100%; animation: wiggle 1.8s ease-in-out infinite; }
+  #gift .lid { transform-box: fill-box; transform-origin: 100% 100%; transition: transform .5s ease-out, opacity .5s; }
+  #gift.open .box { animation: none; }
+  #gift.open .lid { transform: translate(30px, -70px) rotate(50deg); opacity: 0; }
+  #gift:focus-visible { outline: 3px solid #a3121f; outline-offset: 4px; border-radius: 8px; }
+  @keyframes wiggle { 0%, 60%, 100% { transform: rotate(0); } 68%, 84% { transform: rotate(-5deg); } 76%, 92% { transform: rotate(5deg); } }
+  #present { position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; max-width: none; max-height: none;
+    border: 0; padding: 0; background: none; overflow: visible; cursor: pointer; outline: none; }
+  #present::backdrop { background: rgba(5,14,28,.55); }
+  #present img { display: block; width: auto; height: min(70vh, 114vw); aspect-ratio: 2 / 3; object-fit: cover; transform: rotate(-5deg);
+    border: 8px solid #fff; box-shadow: 0 16px 50px rgba(0,0,0,.5); background: #164a9c; color: #fff; font-size: 2rem; }
+  #present[open] { animation: pop .6s cubic-bezier(.2,1.7,.5,1); }
+  @keyframes pop { from { transform: translateY(35vh) scale(.1) rotate(-50deg); } }
+  @media (prefers-reduced-motion: reduce) { #gift .box, #present[open] { animation: none; } }
+
+  /* Fake Windows 95 prank screen */
+  #virus { position: fixed; inset: 0; z-index: 3; background: #008080; overflow: hidden;
+    font-family: "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif; color: #000; }
+  #virus[hidden] { display: none; }
+  .fly { position: absolute; left: 0; top: 0; width: 56px; height: 56px; max-width: none; will-change: transform; pointer-events: none; }
+  .raised { background: #c0c0c0; border: 2px solid; border-color: #fff #000 #000 #fff; box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf; }
+  .dialog { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: min(90vw, 400px); padding: 3px; z-index: 1; }
+  .bar { background: #000080; color: #fff; font-weight: bold; font-size: 15px; padding: 5px 8px; }
+  .msg { display: flex; align-items: center; gap: 16px; padding: 26px 16px 20px; }
+  .msg svg { width: 52px; height: 52px; flex: none; }
+  .msg h2 { font-size: clamp(1.4rem, 6.6vw, 1.9rem); line-height: 1.15; }
+  .dialog button { display: block; margin: 0 auto 16px; min-width: 120px; min-height: 44px; font: inherit; font-size: 16px; color: #000; cursor: pointer; border-radius: 0; }
+  .dialog button:active { border-color: #000 #fff #fff #000; }
+  .dialog button:focus-visible { outline: 1px dotted #000; outline-offset: -7px; }
+  .dialog { z-index: 3; transition: left .18s, top .18s; }
+  .popup { position: absolute; width: 210px; padding: 2px; z-index: 2; pointer-events: none; }
+  .popup .bar { font-size: 12px; padding: 3px 6px; }
+  .popup p { padding: 14px 10px; font-size: 13px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .dialog .bar, .dialog .msg svg { animation: jitter .28s linear infinite; }
+    .popup { animation: jitter .4s linear infinite; }
+  }
+  @keyframes jitter { 25% { translate: 2px -2px; } 50% { translate: -2px 1px; } 75% { translate: 1px 2px; } }
+  .pix { shape-rendering: crispEdges; }
 </style>
 </head>
 <body>
@@ -62,6 +106,27 @@
   </svg>
 </main>
 <canvas id="snow" aria-hidden="true"></canvas>
+<button id="gift" type="button" aria-label="Open your present" hidden>
+  <svg viewBox="0 0 120 112" aria-hidden="true">
+    <g class="box">
+      <path d="M14 46h92v62H14z" fill="#d3202f"/><path d="M14 46h92v8H14z" fill="#a3121f"/><path d="M51 46h18v62H51z" fill="#ffd54a"/>
+      <g class="lid"><path d="M60 27C48 4 24 6 28 18c3 8 20 9 32 9zM60 27C72 4 96 6 92 18c-3 8-20 9-32 9z" fill="#ffd54a" stroke="#d9a400" stroke-width="2"/><path d="M8 27h104v21H8z" fill="#ee3a48"/><path d="M50 27h20v21H50z" fill="#ffe07a"/></g>
+    </g>
+  </svg>
+</button>
+<dialog id="present" aria-label="Your present">
+  <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1569580/library_600x900_2x.jpg" alt="Blue Prince" width="600" height="900">
+</dialog>
+<div id="virus">
+  <div class="dialog raised" role="dialog" aria-labelledby="alert">
+    <div class="bar">North Pole Virus Alert</div>
+    <div class="msg">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f00" stroke="#000"/><path d="M10 10L22 22M22 10L10 22" stroke="#fff" stroke-width="4"/></svg>
+      <h2 id="alert">You caught a virus!</h2>
+    </div>
+    <button class="raised" id="ok" type="button">Close</button>
+  </div>
+</div>
 <script>
   const canvas = document.getElementById('snow');
   const ctx = canvas.getContext('2d');
@@ -99,6 +164,119 @@
   addEventListener('resize', resize);
   resize();
   if (!still) requestAnimationFrame(loop);
+
+  // Retro icons, drawn here as pixel-style SVG
+  const icons = [
+    // tree
+    '<path d="M13 25h6v6h-6z" fill="#840" stroke="#000"/><path d="M16 3l7 9h-4l7 8h-4l6 6H4l6-6H6l7-8H9z" fill="#0a0" stroke="#000"/><path d="M14 1h4v4h-4z" fill="#ff0" stroke="#000"/><path d="M14 11h3v3h-3zM19 21h3v3h-3z" fill="#f00"/><path d="M11 18h3v3h-3z" fill="#ff0"/>',
+    // present
+    '<path d="M4 13h24v17H4z" fill="#d00" stroke="#000"/><path d="M2 8h28v6H2z" fill="#f33" stroke="#000"/><path d="M13 8h6v22h-6z" fill="#ff0" stroke="#000"/><path d="M16 8L7 2v6zM16 8l9-6v6z" fill="#ff0" stroke="#000"/>',
+    // santa
+    '<path d="M5 14h22v10l-6 7H11l-6-7z" fill="#fff" stroke="#000"/><path d="M9 14h14v7H9z" fill="#fc9"/><path d="M6 11L15 2h9l4 9-4-3 1 3z" fill="#e00" stroke="#000"/><path d="M4 10h23v4H4z" fill="#fff" stroke="#000"/><path d="M26 9h5v5h-5z" fill="#fff" stroke="#000"/><path d="M11 16h2v2h-2zM19 16h2v2h-2z" fill="#000"/><path d="M14 18h4v3h-4z" fill="#f66"/><path d="M14 24h4v2h-4z" fill="#a00"/>',
+    // snowman
+    '<circle cx="16" cy="23" r="8" fill="#fff" stroke="#000"/><circle cx="16" cy="12" r="6" fill="#fff" stroke="#000"/><path d="M11 1h10v6H11zM8 6h16v2H8z" fill="#222"/><path d="M13 10h2v2h-2zM18 10h2v2h-2zM15 20h2v2h-2zM15 25h2v2h-2z" fill="#000"/><path d="M16 12l7 2-7 1z" fill="#f80"/><path d="M10 15h12v3H10z" fill="#e00"/>',
+    // candy cane
+    '<path d="M11 30V10a6 6 0 0 1 12 0v4" fill="none" stroke="#000" stroke-width="7"/><path d="M11 29V10a6 6 0 0 1 12 0v3" fill="none" stroke="#fff" stroke-width="5"/><path d="M11 29V10a6 6 0 0 1 12 0v3" fill="none" stroke="#e00" stroke-width="5" stroke-dasharray="4 4"/>',
+    // bauble
+    '<path d="M13 4h6v5h-6z" fill="#fc0" stroke="#000"/><circle cx="16" cy="19" r="11" fill="#c0c" stroke="#000"/><path d="M6 16h20v5H6z" fill="#ff0"/><path d="M10 11h4v3h-4z" fill="#fff"/>',
+    // bell
+    '<path d="M13 26h6v5h-6z" fill="#a60" stroke="#000"/><path d="M11 7h10l3 13 4 6H4l4-6z" fill="#fc0" stroke="#000"/><path d="M12 10l-2 11" stroke="#fff" stroke-width="2"/><path d="M16 6L7 1v8zM16 6l9-5v8z" fill="#e00" stroke="#000"/>',
+    // reindeer
+    '<path d="M11 11L6 2M8 6H3M21 11l5-9M24 6h5" stroke="#630" stroke-width="3"/><path d="M3 11h7v5H3zM22 11h7v5h-7z" fill="#a62" stroke="#000"/><path d="M9 10h14v13l-3 7h-8l-3-7z" fill="#b73" stroke="#000"/><path d="M12 14h2v3h-2zM18 14h2v3h-2z" fill="#000"/><circle cx="16" cy="23" r="4" fill="#f00" stroke="#000"/>',
+    // stocking
+    '<path d="M9 8h12v12l7 4v6H14l-5-5z" fill="#e00" stroke="#000"/><path d="M7 2h16v7H7z" fill="#fff" stroke="#000"/><path d="M22 24h6v6h-6z" fill="#0a0" stroke="#000"/>',
+    // snowflake
+    '<path d="M16 2v28M4 9l24 14M28 9L4 23M12 4l4 4 4-4M12 28l4-4 4 4M4 14l5-2-1-5M28 18l-5 2 1 5M28 14l-5-2 1-5M4 18l5 2-1 5" fill="none" stroke="#dff" stroke-width="2"/>'
+  ];
+  const virus = document.getElementById('virus');
+  const dialog = virus.querySelector('.dialog');
+  const flyers = [];
+  const MAX = innerWidth < 600 ? 90 : 150;
+  function addIcon(x, y) {
+    if (flyers.length >= MAX) return;
+    const box = document.createElement('div');
+    box.innerHTML = '<svg class="fly pix" viewBox="0 0 32 32" aria-hidden="true">' + icons[flyers.length % icons.length] + '</svg>';
+    const el = virus.insertBefore(box.firstChild, virus.firstChild);
+    const size = 28 + Math.random() * 68;
+    el.style.width = el.style.height = size + 'px';
+    const angle = Math.random() * 6.28, speed = 200 + Math.random() * 420;
+    flyers.push({ el, size, x: x - size / 2, y: y - size / 2,
+      vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+      a: 0, spin: (Math.random() - .5) * 900 });
+  }
+  function burst(x, y, n) { while (n--) addIcon(x, y); }
+  for (let i = 0; i < MAX / 2; i++) addIcon(Math.random() * innerWidth, Math.random() * innerHeight);
+
+  // Fake error windows keep piling up; the oldest one goes when there are too many
+  const errors = ['Santa.exe has stopped responding.', 'Reindeer not found.', 'Elf.dll is on a break.',
+    'Out of eggnog. Retry?', 'Naughty list is full.', 'Sleigh driver is out of date.', 'Chimney too small. Santa is stuck.',
+    'Rudolph.sys is overheating.', 'Snowman is melting. Save now?', 'Error 1225: Ho ho ho.', 'Jingle bells cannot be muted.',
+    'Downloading presents: 1%', 'Santa ate all your cookies.', 'Gift wrap jam in tray 2.'];
+  const popups = [];
+  function popup() {
+    const el = document.createElement('div');
+    el.className = 'popup raised';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<div class="bar">North Pole Error</div><p></p>';
+    el.lastChild.textContent = errors[Math.floor(Math.random() * errors.length)];
+    el.style.left = Math.random() * (innerWidth - 130) - 40 + 'px';
+    el.style.top = Math.random() * (innerHeight - 70) + 'px';
+    virus.insertBefore(el, dialog);
+    popups.push(el);
+    if (popups.length > (innerWidth < 600 ? 9 : 16)) popups.shift().remove();
+  }
+  const popupTimer = setInterval(popup, still ? 2500 : 450);
+
+  // Tap anywhere for more icons
+  virus.addEventListener('pointerdown', e => {
+    if (!dialog.contains(e.target)) burst(e.clientX, e.clientY, 8);
+  });
+
+  let prev = performance.now();
+  function fly(now) {
+    if (virus.hidden) return;
+    const dt = Math.min((now - prev) / 1000, .05);
+    prev = now;
+    for (const f of flyers) {
+      if (!still) { f.x += f.vx * dt; f.y += f.vy * dt; f.a += f.spin * dt; }
+      if (f.x < 0) { f.x = 0; f.vx = Math.abs(f.vx); }
+      if (f.y < 0) { f.y = 0; f.vy = Math.abs(f.vy); }
+      if (f.x > innerWidth - f.size) { f.x = innerWidth - f.size; f.vx = -Math.abs(f.vx); }
+      if (f.y > innerHeight - f.size) { f.y = innerHeight - f.size; f.vy = -Math.abs(f.vy); }
+      f.el.style.transform = `translate(${f.x}px, ${f.y}px) rotate(${f.a}deg)`;
+    }
+    if (!still) requestAnimationFrame(fly);
+  }
+  fly(prev);
+  // The gift opens to show the present
+  const gift = document.getElementById('gift'), present = document.getElementById('present');
+  gift.addEventListener('click', () => {
+    if (gift.classList.contains('open')) return;
+    gift.classList.add('open');
+    setTimeout(() => present.showModal(), still ? 0 : 450);
+  });
+  present.addEventListener('click', () => present.close()); // tap anywhere to close
+  present.addEventListener('close', () => gift.classList.remove('open'));
+
+  // The Close button runs away three times, then works
+  let dodges = 3;
+  const ok = document.getElementById('ok');
+  ok.addEventListener('click', () => {
+    if (dodges-- > 0) {
+      const r = dialog.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 10);
+      const mx = r.width / 2, my = r.height / 2;
+      dialog.style.left = mx + Math.random() * Math.max(0, innerWidth - r.width) + 'px';
+      // Always jump to the other half of the screen
+      const top = r.top + my > innerHeight / 2;
+      dialog.style.top = (top ? my + 10 : innerHeight - my - 10) + 'px';
+      return;
+    }
+    clearInterval(popupTimer);
+    virus.hidden = true;
+    gift.hidden = false;
+    document.title = 'Merry Xmas!';
+  });
 </script>
 </body>
 </html>
