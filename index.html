@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1d33">
+<meta name="robots" content="noindex">
+<title>Merry Xmas!</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: linear-gradient(#0b1d33 0%, #17395a 65%, #2b5876 100%);
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    overflow: hidden;
+  }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+  .ground {
+    position: fixed; left: -20%; right: -20%; bottom: -14vh; height: 30vh;
+    background: #f4f9ff; border-radius: 50% 50% 0 0;
+  }
+  main {
+    position: relative; z-index: 1;
+    height: 100vh; height: 100svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    padding: 24px 20px 9vh; text-align: center; gap: 4vh;
+  }
+  h1 { font-size: clamp(3.2rem, 17vw, 7.5rem); line-height: 1; text-shadow: 0 4px 24px rgba(0,0,0,.35); }
+  svg { height: 48vh; height: 48svh; max-width: 90vw; }
+  .light { animation: twinkle 1.6s ease-in-out infinite alternate; }
+  .light:nth-child(even) { animation-delay: -.8s; }
+  .light:nth-child(3n) { animation-delay: -1.2s; }
+  @keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .light { animation: none; } }
+</style>
+</head>
+<body>
+<div class="ground"></div>
+<main>
+  <h1>Merry Xmas!</h1>
+  <svg viewBox="0 0 200 260" role="img" aria-label="Christmas tree with twinkling lights">
+    <rect x="88" y="215" width="24" height="40" rx="3" fill="#6b4226"/>
+    <path d="M100 120 L180 220 H20 Z" fill="#14693b"/>
+    <path d="M100 75 L165 165 H35 Z" fill="#1a7f48"/>
+    <path d="M100 30 L148 110 H52 Z" fill="#219a58"/>
+    <path d="M100 6 L106 23 L124 23 L110 34 L115 51 L100 41 L85 51 L90 34 L76 23 L94 23 Z" fill="#ffd54a"/>
+    <g>
+      <circle class="light" cx="92" cy="72" r="5" fill="#ff5252"/>
+      <circle class="light" cx="112" cy="92" r="5" fill="#ffd54a"/>
+      <circle class="light" cx="76" cy="100" r="5" fill="#6ec6ff"/>
+      <circle class="light" cx="98" cy="125" r="5" fill="#ff8ad1"/>
+      <circle class="light" cx="128" cy="142" r="5" fill="#ff5252"/>
+      <circle class="light" cx="66" cy="150" r="5" fill="#ffd54a"/>
+      <circle class="light" cx="100" cy="165" r="5" fill="#6ec6ff"/>
+      <circle class="light" cx="140" cy="195" r="5" fill="#ffd54a"/>
+      <circle class="light" cx="110" cy="203" r="5" fill="#ff8ad1"/>
+      <circle class="light" cx="76" cy="190" r="5" fill="#ff5252"/>
+      <circle class="light" cx="46" cy="207" r="5" fill="#6ec6ff"/>
+    </g>
+  </svg>
+</main>
+<canvas id="snow" aria-hidden="true"></canvas>
+<script>
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w, h, flakes = [];
+
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    flakes = Array.from({ length: Math.min(160, Math.round(w * h / 4500)) }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: 1 + Math.random() * 2.5, speed: 25 + Math.random() * 45, phase: Math.random() * 6.28
+    }));
+    if (still) draw(0, 0);
+  }
+  function draw(t, dt) {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    for (const f of flakes) {
+      f.y += f.speed * dt;
+      if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+      ctx.beginPath();
+      ctx.arc(f.x + Math.sin(t / 1500 + f.phase) * 12, f.y, f.r, 0, 6.28);
+      ctx.fill();
+    }
+  }
+  let last = performance.now();
+  function loop(now) {
+    draw(now, Math.min((now - last) / 1000, .05));
+    last = now;
+    requestAnimationFrame(loop);
+  }
+  addEventListener('resize', resize);
+  resize();
+  if (!still) requestAnimationFrame(loop);
+</script>
+</body>
+</html>
